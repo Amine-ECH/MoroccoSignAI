@@ -1,0 +1,14 @@
+split,drive,in_scope,out_of_scope,screenshots
+dev,fes_1,110,4,84
+dev,fes_2,197,8,161
+dev,fes_rabat_motorway,158,20,164
+dev,rabat,231,37,260
+dev,unknown,0,1,1
+final_test,fes_ifrane,157,3,136
+final_test,marrakech,266,21,240
+heldout_rain_rabat,rabat_rain_dashcam,98,7,84
+heldout_rain_tanger,tangier_rain_dashcam,142,0,92
+heldout_tangier,tangier_dashcam,210,0,151
+train,casa_marrakech_motorway,187,22,144
+train,casablanca,89,13,60
+train,midelt_fes,499,58,542

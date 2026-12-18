@@ -8,14 +8,12 @@ __pycache__/
 venv/
 .env
 
-# Large datasets & caches (keep small metadata/READMEs)
-data/raw/
+# Large raw caches & temporary archives (keep processed dataset + MRSC-V extracted benchmark)
+data/raw/hf_parquet/
+data/raw/mrscv/*.zip
 data/interim/
-data/processed/train/
-data/processed/val/
-data/processed/test/
-data/processed/mrscv_eval/
 *.parquet
+*.part
 *.zip
 
 # Node / Frontend

@@ -1,0 +1,13 @@
+drive,split,youtube_id,url,paper_ref,conditions
+fes_rabat_motorway,dev,yK7JmVRO3sM,https://www.youtube.com/watch?v=yK7JmVRO3sM,"YouTube, see paper Table A.4","motorway, rain"
+fes_1,dev,tVI4_HK3c1A,https://www.youtube.com/watch?v=tVI4_HK3c1A,"YouTube, see paper Table A.4","city, day"
+fes_2,dev,vD_5qURwOiY,https://www.youtube.com/watch?v=vD_5qURwOiY,"YouTube, see paper Table A.4","city, day"
+rabat,dev,ETjahDd78_o,https://www.youtube.com/watch?v=ETjahDd78_o,"YouTube, see paper Table A.4","city, day"
+casablanca,train,R215CDuS3A0,https://www.youtube.com/watch?v=R215CDuS3A0,"YouTube, see paper Table A.4","city, day"
+casa_marrakech_motorway,train,FUjXMhdKw4Y,https://www.youtube.com/watch?v=FUjXMhdKw4Y,"YouTube, see paper Table A.4","motorway, day"
+midelt_fes,train,mrgWXXPw5uY,https://www.youtube.com/watch?v=mrgWXXPw5uY,"YouTube, see paper Table A.4","mountain road, day"
+marrakech,final_test,KkdaPz2aOc0,https://www.youtube.com/watch?v=KkdaPz2aOc0,"YouTube, see paper Table A.4","city, dry day"
+fes_ifrane,final_test,pKoqc-MnVkg,https://www.youtube.com/watch?v=pKoqc-MnVkg,"YouTube, see paper Table A.4","rural/mountain road, dry day"
+tangier_dashcam,heldout_tangier,,,own dashcam,"city, dry day"
+rabat_rain_dashcam,heldout_rain_rabat,,,private dashcam,"city, rain"
+tangier_rain_dashcam,heldout_rain_tanger,,,private dashcam,"city, rain"
