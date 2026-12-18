@@ -1,0 +1,1 @@
+"""MoroccoSign AI core package."""

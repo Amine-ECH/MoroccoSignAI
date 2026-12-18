@@ -1,0 +1,41 @@
+{
+  "img_size": 96,
+  "channel_mean": [
+    0.392727,
+    0.380678,
+    0.390277
+  ],
+  "channel_std": [
+    0.257363,
+    0.24826,
+    0.254224
+  ],
+  "split_strategy": "original_hf_splits_preserved",
+  "min_box_side": 32,
+  "max_aspect_ratio": 3.0,
+  "min_blur_var": 20.0,
+  "min_luma_std": 8.0,
+  "min_class_samples": 75,
+  "min_train_samples": 40,
+  "min_val_samples": 4,
+  "min_test_samples": 4,
+  "total_raw_boxes": 13440,
+  "after_exclude_guide_sign": 11906,
+  "after_quality_flags": 10614,
+  "after_geometry_filter": 10568,
+  "corrupted_removed": 0,
+  "blurry_or_low_detail_removed": 265,
+  "exact_sha256_duplicates_removed": 0,
+  "near_dhash_duplicates_removed": 3,
+  "cross_split_image_overlap_removed": 0,
+  "final_clean_samples": 9104,
+  "num_classes": 36,
+  "excluded_classes_count": 35,
+  "unique_source_images": 6570,
+  "split_counts": {
+    "train": 7288,
+    "val": 914,
+    "test": 902
+  },
+  "random_state": 42
+}

@@ -1,0 +1,33 @@
+{
+  "best_epoch": 22,
+  "test_samples": 902,
+  "num_classes": 36,
+  "test_accuracy": 0.9889,
+  "test_top3_accuracy": 0.9989,
+  "test_macro_precision": 0.9831,
+  "test_macro_recall": 0.9822,
+  "test_macro_f1": 0.9818,
+  "test_weighted_f1": 0.989,
+  "test_selective_accuracy": 0.9966,
+  "test_accepted_coverage": 0.9645,
+  "uncertainty_calibration": {
+    "confidence_threshold": 0.8,
+    "entropy_threshold": 0.35,
+    "val_correct_mean_conf": 0.9508,
+    "val_wrong_mean_conf": 0.3414,
+    "val_selective_acc": 1.0,
+    "val_coverage": 0.953
+  },
+  "external_mrscv_dashcam": {
+    "available": true,
+    "total_dashcam_crops": 457,
+    "matched_known_crops": 406,
+    "ood_other_sign_crops": 24,
+    "dashcam_overall_acc": 0.9828,
+    "dashcam_accepted_coverage": 0.9187,
+    "dashcam_selective_acc": 0.992,
+    "ood_rejection_rate": 0.4583,
+    "ood_mean_conf": 0.7583,
+    "ood_mean_entropy": 0.2684
+  }
+}

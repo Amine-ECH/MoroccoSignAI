@@ -1,0 +1,562 @@
+{
+  "airport": {
+    "name_fr": "Aéroport à proximité",
+    "name_ar": "مطار قريب",
+    "category_fr": "Signalisation d'indication",
+    "category_ar": "علامة إرشاد",
+    "explanation_fr": "Indique la direction ou la proximité d'un aéroport. Restez attentif au trafic spécifique aux abords des terminaux.",
+    "explanation_ar": "تشير هذه العلامة إلى اتجاه أو قرب مطار. يُرجى الانتباه لحركة المرور الخاصة بمحيط المطار."
+  },
+  "bicycles-only": {
+    "name_fr": "Piste obligatoire pour cycles",
+    "name_ar": "ممر إجباري للدراجات الهوائية",
+    "category_fr": "Signalisation d'obligation",
+    "category_ar": "علامة إجبار",
+    "explanation_fr": "Voie réservée et obligatoire pour les cyclistes. Les véhicules motorisés et les piétons ne doivent pas l'emprunter.",
+    "explanation_ar": "ممر مخصص وإجباري للدراجات الهوائية فقط. يُمنع على السيارات والراجلين السير فيه."
+  },
+  "buses-only": {
+    "name_fr": "Voie réservée aux autobus",
+    "name_ar": "ممر إجباري للحافلات",
+    "category_fr": "Signalisation d'obligation",
+    "category_ar": "علامة إجبار",
+    "explanation_fr": "Couloir strictement réservé aux autobus de transport en commun. La circulation et le stationnement des autres véhicules y sont interdits.",
+    "explanation_ar": "ممر مخصص حصرياً لحافلات النقل العمومي. يُمنع على باقي المركبات السير أو التوقف فيه."
+  },
+  "children": {
+    "name_fr": "Endroit fréquenté par les enfants",
+    "name_ar": "انتباه: مكان يرتاده الأطفال",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Annonce la proximité d'une école, d'un terrain de jeu ou d'un lieu fréquenté par des enfants. Ralentissez fortement et soyez prêt à freiner immédiatement.",
+    "explanation_ar": "تنبه هذه العلامة إلى قرب مدرسة أو ملعب أو مكان يرتاده الأطفال. يجب تخفيض السرعة والاستعداد للتوقف الفوري."
+  },
+  "crossroads": {
+    "name_fr": "Intersection avec priorité à droite",
+    "name_ar": "تقاطع طرق مع الأسبقية لليمين",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Annonce une intersection où la règle générale de la priorité à droite s'applique selon le Code de la route marocain. Ralentissez et cédez le passage aux véhicules venant de droite.",
+    "explanation_ar": "تعلن عن تقاطع طرق تُطبَّق فيه قاعدة الأسبقية لليمين حسب مدونة السير المغربية. يجب تخفيض السرعة وإعطاء حق الأسبقية للقادمين من اليمين."
+  },
+  "curve-left": {
+    "name_fr": "Virage dangereux à gauche",
+    "name_ar": "منعرج خطير نحو اليسار",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Signale un virage prononcé vers la gauche. Réduisez votre vitesse avant d'aborder la courbe et restez bien dans votre voie.",
+    "explanation_ar": "تنبه إلى وجود منعرج خطير نحو اليسار. يجب التخفيض من السرعة قبل دخول المنعرج والالتزام بأقصى اليمين."
+  },
+  "curve-right": {
+    "name_fr": "Virage dangereux à droite",
+    "name_ar": "منعرج خطير نحو اليمين",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Signale un virage prononcé vers la droite. Adaptez votre vitesse avant l'entrée du virage pour éviter tout déport.",
+    "explanation_ar": "تنبه إلى وجود منعرج خطير نحو اليمين. يجب تخفيض السرعة مسبقاً لتفادي الانزلاق أو الخروج عن المسار."
+  },
+  "distance": {
+    "name_fr": "Panneau de distance / panonceau",
+    "name_ar": "لوحة تكميلية للمسافة",
+    "category_fr": "Signalisation d'indication",
+    "category_ar": "علامة إرشاد",
+    "explanation_fr": "Indique la distance restant avant un danger, une prescription ou une sortie, ou la longueur d'une section concernée.",
+    "explanation_ar": "تحدد المسافة المتبقية للوصول إلى الخطر أو الممنوع، أو طول المقطع الطرقي المعني بالإشارة."
+  },
+  "domestic-animals": {
+    "name_fr": "Passage d'animaux domestiques",
+    "name_ar": "انتباه: مرور حيوانات أليفة",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Signale une zone rurale où des troupeaux ou animaux domestiques peuvent traverser la chaussée. Modérez votre allure.",
+    "explanation_ar": "تعلن عن منطقة قد تعبر فيها الحيوانات الأليفة أو المواشي الطريق. يجب خفض السرعة وتوخي الحذر."
+  },
+  "double-curve-first-left": {
+    "name_fr": "Succession de virages (premier à gauche)",
+    "name_ar": "منعرجات متتالية أولها نحو اليسار",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Annonce une série de virages dangereux dont le premier tourne vers la gauche. Réduisez votre vitesse et évitez tout dépassement.",
+    "explanation_ar": "تنبه إلى سلسلة من المنعرجات الخطيرة أولها نحو اليسار. يجب تخفيض السرعة وتفادي التجاوز."
+  },
+  "double-curve-first-right": {
+    "name_fr": "Succession de virages (premier à droite)",
+    "name_ar": "منعرجات متتالية أولها نحو اليمين",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Annonce une série de virages dangereux dont le premier tourne vers la droite. Ralentissez et restez vigilant sur toute la section.",
+    "explanation_ar": "تنبه إلى سلسلة من المنعرجات الخطيرة أولها نحو اليمين. يجب تخفيض السرعة والانتباه طوال المقطع."
+  },
+  "end-of-bicycles-only": {
+    "name_fr": "Fin de piste obligatoire pour cycles",
+    "name_ar": "نهاية الممر الإجباري للدراجات",
+    "category_fr": "Signalisation d'obligation",
+    "category_ar": "علامة إجبار",
+    "explanation_fr": "Indique la fin de la voie réservée et obligatoire pour les cyclistes.",
+    "explanation_ar": "تعلن عن نهاية المسار الإجباري المخصص للدراجات الهوائية."
+  },
+  "end-of-buses-only": {
+    "name_fr": "Fin de voie réservée aux autobus",
+    "name_ar": "نهاية الممر المخصص للحافلات",
+    "category_fr": "Signalisation d'obligation",
+    "category_ar": "علامة إجبار",
+    "explanation_fr": "Signale la fin du couloir réservé exclusivement aux autobus.",
+    "explanation_ar": "تعلن عن نهاية الممر الإجباري المخصص لحافلات النقل العمومي."
+  },
+  "end-of-motorway": {
+    "name_fr": "Fin d'autoroute",
+    "name_ar": "نهاية الطريق السيار",
+    "category_fr": "Signalisation d'indication",
+    "category_ar": "علامة إرشاد",
+    "explanation_fr": "Indique la sortie imminente de l'autoroute. Préparez-vous à réduire votre vitesse et à respecter les règles de circulation du réseau ordinaire.",
+    "explanation_ar": "تعلن عن نهاية الطريق السيار. يجب الاستعداد لتخفيض السرعة واحترام قواعد السير في الطريق العادي."
+  },
+  "end-of-priority-road": {
+    "name_fr": "Fin de route à caractère prioritaire",
+    "name_ar": "نهاية الطريق ذات الأولوية",
+    "category_fr": "Signalisation de priorité",
+    "category_ar": "علامة أسبقية",
+    "explanation_fr": "Vous n'êtes plus sur une route prioritaire. Aux prochaines intersections, respectez la priorité à droite ou la signalisation en place.",
+    "explanation_ar": "تعلن عن نهاية الطريق ذات الأولوية. في التقاطعات المقبلة، يجب احترام الأسبقية لليمين أو العلامات الموجودة."
+  },
+  "end-of-prohibition": {
+    "name_fr": "Fin de toutes les interdictions",
+    "name_ar": "نهاية جميع الممنوعات",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Met fin aux interdictions précédemment imposées aux véhicules en mouvement (limitation de vitesse, interdiction de dépasser, etc.).",
+    "explanation_ar": "تُنهي جميع الممنوعات السابقة المفروضة على المركبات المتحركة مثل تحديد السرعة ومنع التجاوز."
+  },
+  "end-of-speed-limit-zone": {
+    "name_fr": "Fin de limitation de vitesse",
+    "name_ar": "نهاية تحديد السرعة",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Indique la fin d'une limitation de vitesse spécifique. La vitesse maximale redevient celle de la réglementation générale de la route.",
+    "explanation_ar": "تعلن عن نهاية تحديد السرعة السابق، لتعود السرعة القصوى المسموح بها إلى الحد القانوني العام للطريق."
+  },
+  "falling-rocks-or-debris-right": {
+    "name_fr": "Chute de pierres ou éboulements",
+    "name_ar": "انتباه: تساقط الأحجار",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Signale un risque de chute de pierres ou de présence d'éboulis sur la chaussée. Redoublez de prudence et évitez de stationner dans cette zone.",
+    "explanation_ar": "تنبه إلى خطر تساقط الأحجار أو وجود صخور على الطريق. يجب الحذر وتجنب التوقف في هذه المنطقة."
+  },
+  "gas-station": {
+    "name_fr": "Station-service",
+    "name_ar": "محطة الوقود",
+    "category_fr": "Signalisation d'indication",
+    "category_ar": "علامة إرشاد",
+    "explanation_fr": "Indique la proximité d'une station de ravitaillement en carburant.",
+    "explanation_ar": "تشير إلى وجود محطة لتزويد المركبات بالوقود على مسافة قريبة."
+  },
+  "give-way-to-oncoming-traffic": {
+    "name_fr": "Céder le passage à la circulation en sens inverse",
+    "name_ar": "إعطاء الأسبقية للمرور القادم من الاتجاه المعاكس",
+    "category_fr": "Signalisation de priorité",
+    "category_ar": "علامة أسبقية",
+    "explanation_fr": "À l'approche d'un passage étroit, vous devez céder le passage aux véhicules arrivant en sens inverse.",
+    "explanation_ar": "عند ممر ضيق، يجب عليك التوقف أو الانتظار لإعطاء حق الأسبقية للمركبات القادمة من الاتجاه المعاكس."
+  },
+  "go-straight": {
+    "name_fr": "Direction obligatoire : tout droit",
+    "name_ar": "اتجاه إجباري: السير إلى الأمام",
+    "category_fr": "Signalisation d'obligation",
+    "category_ar": "علامة إجبار",
+    "explanation_fr": "Vous oblige à poursuivre votre route tout droit à la prochaine intersection. Il est interdit de tourner à droite ou à gauche.",
+    "explanation_ar": "تُلزم السائق بمواصلة السير إلى الأمام مباشرة عند التقاطع القادم، ويُمنع الانعطاف يميناً أو يساراً."
+  },
+  "go-straight-or-turn-left": {
+    "name_fr": "Directions obligatoires : tout droit ou à gauche",
+    "name_ar": "اتجاه إجباري: إلى الأمام أو إلى اليسار",
+    "category_fr": "Signalisation d'obligation",
+    "category_ar": "علامة إجبار",
+    "explanation_fr": "À l'intersection suivante, vous devez obligatoirement continuer tout droit ou tourner à gauche.",
+    "explanation_ar": "تُلزم السائق بمواصلة السير إلى الأمام أو الانعطاف نحو اليسار فقط عند التقاطع القادم."
+  },
+  "go-straight-or-turn-right": {
+    "name_fr": "Directions obligatoires : tout droit ou à droite",
+    "name_ar": "اتجاه إجباري: إلى الأمام أو إلى اليمين",
+    "category_fr": "Signalisation d'obligation",
+    "category_ar": "علامة إجبار",
+    "explanation_fr": "À l'intersection suivante, vous devez obligatoirement continuer tout droit ou tourner à droite.",
+    "explanation_ar": "تُلزم السائق بمواصلة السير إلى الأمام أو الانعطاف نحو اليمين فقط عند التقاطع القادم."
+  },
+  "height-limit": {
+    "name_fr": "Accès interdit aux véhicules dépassant la hauteur indiquée",
+    "name_ar": "ممنوع المرور على المركبات التي يتجاوز علوها الحد المبين",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit l'accès aux véhicules dont la hauteur totale (chargement compris) dépasse la limite indiquée, souvent avant un pont ou un tunnel.",
+    "explanation_ar": "تمنع مرور المركبات التي يتجاوز ارتفاعها الإجمالي مع الحمولة الحد المحدد، وغالباً ما توضع قبل القناطر والأنفاق."
+  },
+  "hospital": {
+    "name_fr": "Hôpital",
+    "name_ar": "مستشفى",
+    "category_fr": "Signalisation d'indication",
+    "category_ar": "علامة إرشاد",
+    "explanation_fr": "Indique la proximité d'un établissement hospitalier. Évitez tout bruit inutile (klaxon) et facilitez le passage des ambulances.",
+    "explanation_ar": "تشير إلى قرب مؤسسة استشفائية. يُرجى تجنب استعمال المنبه الصوتي وتسهيل مرور سيارات الإسعاف."
+  },
+  "keep-left": {
+    "name_fr": "Contournement obligatoire par la gauche",
+    "name_ar": "الالتزام الإجباري بأقصى اليسار",
+    "category_fr": "Signalisation d'obligation",
+    "category_ar": "علامة إجبار",
+    "explanation_fr": "Oblige les conducteurs à passer du côté gauche d'un îlot directionnel, d'un terre-plein ou d'un obstacle.",
+    "explanation_ar": "تُلزم السائقين بالمرور من الجهة اليسرى للمدار أو الحاجز أو الرصيف الوسطي."
+  },
+  "keep-right": {
+    "name_fr": "Contournement obligatoire par la droite",
+    "name_ar": "الالتزام الإجباري بأقصى اليمين",
+    "category_fr": "Signalisation d'obligation",
+    "category_ar": "علامة إجبار",
+    "explanation_fr": "Oblige les conducteurs à passer du côté droit d'un îlot directionnel, d'un terre-plein ou d'un obstacle sur la chaussée.",
+    "explanation_ar": "تُلزم السائقين بالمرور من الجهة اليمنى للرصيف الوسطي أو الحاجز الموجود بالطريق."
+  },
+  "maximum-speed-limit-10": {
+    "name_fr": "Limitation de vitesse à 10 km/h",
+    "name_ar": "تحديد السرعة القصوى في 10 كلم/س",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit de dépasser la vitesse de 10 km/h. Fréquemment utilisé dans les zones piétonnes, chantiers ou parkings.",
+    "explanation_ar": "تمنع تجاوز سرعة 10 كيلومترات في الساعة، وتُستعمل غالباً في المناطق الحساسة أو مواقف السيارات."
+  },
+  "maximum-speed-limit-100": {
+    "name_fr": "Limitation de vitesse à 100 km/h",
+    "name_ar": "تحديد السرعة القصوى في 100 كلم/س",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit de rouler à plus de 100 km/h. Correspond souvent à la limite maximale hors agglomération sur route nationale au Maroc.",
+    "explanation_ar": "تمنع تجاوز سرعة 100 كلم/س، وتوافق الحد الأقصى المعتاد على الطرق الوطنية خارج المجال الحضري بالمغرب."
+  },
+  "maximum-speed-limit-120": {
+    "name_fr": "Limitation de vitesse à 120 km/h",
+    "name_ar": "تحديد السرعة القصوى في 120 كلم/س",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit de dépasser 120 km/h. C'est la vitesse maximale autorisée sur les autoroutes marocaines par temps sec.",
+    "explanation_ar": "تمنع تجاوز سرعة 120 كلم/س، وهي السرعة القصوى المسموح بها في الطرق السيارة المغربية في الأحوال الجوية العادية."
+  },
+  "maximum-speed-limit-20": {
+    "name_fr": "Limitation de vitesse à 20 km/h",
+    "name_ar": "تحديد السرعة القصوى في 20 كلم/س",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit de dépasser 20 km/h, notamment aux abords d'écoles, zones résidentielles ou chantiers.",
+    "explanation_ar": "تمنع تجاوز سرعة 20 كلم/س، وتُوضع عادة قرب المدارس والأحياء السكنية أو أوراش الأشغال."
+  },
+  "maximum-speed-limit-30": {
+    "name_fr": "Limitation de vitesse à 30 km/h",
+    "name_ar": "تحديد السرعة القصوى في 30 كلم/س",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit de dépasser 30 km/h. Courant dans les zones urbaines sensibles, ralentisseurs et abords d'établissements scolaires.",
+    "explanation_ar": "تمنع تجاوز سرعة 30 كلم/س، وتُستعمل بكثرة في المناطق الحضرية الحساسة وقرب مخفضات السرعة والمدارس."
+  },
+  "maximum-speed-limit-40": {
+    "name_fr": "Limitation de vitesse à 40 km/h",
+    "name_ar": "تحديد السرعة القصوى في 40 كلم/س",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit de dépasser la vitesse de 40 km/h sur la section de route concernée.",
+    "explanation_ar": "تمنع السير بسرعة تتجاوز 40 كلم/س في هذا المقطع الطرقي."
+  },
+  "maximum-speed-limit-60": {
+    "name_fr": "Limitation de vitesse à 60 km/h",
+    "name_ar": "تحديد السرعة القصوى في 60 كلم/س",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit de dépasser 60 km/h. Fréquemment appliqué sur les grands boulevards urbains et entrées d'agglomération au Maroc.",
+    "explanation_ar": "تمنع تجاوز سرعة 60 كلم/س، وهي منتشرة في الشوارع الكبرى ومداخل المدن المغربية."
+  },
+  "maximum-speed-limit-80": {
+    "name_fr": "Limitation de vitesse à 80 km/h",
+    "name_ar": "تحديد السرعة القصوى في 80 كلم/س",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit de dépasser 80 km/h sur la chaussée concernée (voies rapides périurbaines ou tronçons spécifiques).",
+    "explanation_ar": "تمنع تجاوز سرعة 80 كلم/س في المحاور الطرقية المحددة أو الطرق السريعة المحيطة بالمدن."
+  },
+  "minimum-safe-distance": {
+    "name_fr": "Distance minimale de sécurité entre véhicules",
+    "name_ar": "مسافة الأمان الدنيا بين المركبات",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit aux véhicules de circuler à moins de la distance indiquée derrière le véhicule qui précède.",
+    "explanation_ar": "تمنع السير بمسافة تقل عن المسافة المحددة خلف المركبة التي أمامك لضمان السلامة."
+  },
+  "motorway": {
+    "name_fr": "Entrée d'autoroute",
+    "name_ar": "بداية الطريق السيار",
+    "category_fr": "Signalisation d'indication",
+    "category_ar": "علامة إرشاد",
+    "explanation_fr": "Indique le début d'une autoroute : accès réservé aux véhicules motorisés rapides ; piétons, cycles, demi-tours et arrêts injustifiés interdits.",
+    "explanation_ar": "تعلن عن بداية الطريق السيار؛ يُمنع فيه مرور الراجلين والدراجات الهوائية والقيام بنصف دورة أو التوقف غير المبرر."
+  },
+  "no-bicycles": {
+    "name_fr": "Accès interdit aux cycles",
+    "name_ar": "ممنوع مرور الدراجات الهوائية",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit la circulation des bicyclettes sur cette voie.",
+    "explanation_ar": "تمنع مرور الدراجات الهوائية في هذا الطريق أو المقطع."
+  },
+  "no-entry": {
+    "name_fr": "Sens interdit",
+    "name_ar": "اتجاه ممنوع",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit formellement à tout véhicule d'entrer dans cette rue ou voie en sens unique depuis ce côté.",
+    "explanation_ar": "تمنع منعاً باتاً دخول جميع المركبات إلى هذا الطريق من هذه الجهة لأنه طريق ذو اتجاه واحد معاكس."
+  },
+  "no-heavy-goods-vehicles": {
+    "name_fr": "Accès interdit aux véhicules de transport de marchandises",
+    "name_ar": "ممنوع مرور شاحنات البضائع",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit l'accès aux poids lourds et véhicules affectés au transport de marchandises.",
+    "explanation_ar": "تمنع دخول الشاحنات والمركبات المخصصة لنقل البضائع إلى هذا الطريق."
+  },
+  "no-left-turn": {
+    "name_fr": "Interdiction de tourner à gauche",
+    "name_ar": "ممنوع الانعطاف إلى اليسار",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit aux conducteurs de tourner à gauche à la prochaine intersection.",
+    "explanation_ar": "تمنع السائقين من الانعطاف نحو اليسار عند التقاطع القادم."
+  },
+  "no-motor-vehicles": {
+    "name_fr": "Accès interdit à tous les véhicules à moteur",
+    "name_ar": "ممنوع مرور جميع المركبات ذات محرك",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit la circulation de tous les véhicules motorisés (automobiles, motos, camions).",
+    "explanation_ar": "تمنع سير جميع المركبات المزودة بمحرك، بما فيها السيارات والدراجات النارية والشاحنات."
+  },
+  "no-motor-vehicles-except-motorcycles": {
+    "name_fr": "Accès interdit aux véhicules à moteur sauf motocycles",
+    "name_ar": "ممنوع مرور المركبات ذات محرك باستثناء الدراجات النارية",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit l'accès aux voitures et poids lourds, tout en autorisant les motocycles sans side-car.",
+    "explanation_ar": "تمنع دخول السيارات والشاحنات مع السماح بمرور الدراجات النارية."
+  },
+  "no-motorcycles": {
+    "name_fr": "Accès interdit aux motocycles",
+    "name_ar": "ممنوع مرور الدراجات النارية",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit la circulation des motos et cyclomoteurs sur cette voie.",
+    "explanation_ar": "تمنع مرور الدراجات النارية في هذا المسار."
+  },
+  "no-overtaking": {
+    "name_fr": "Interdiction de dépasser",
+    "name_ar": "ممنوع التجاوز",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit à tout véhicule à moteur de dépasser d'autres véhicules à moteur (sauf motocycles à deux roues sans side-car).",
+    "explanation_ar": "تمنع تجاوز المركبات ذات محرك طوال المقطع المعني، باستثناء الدراجات ذات العجلتين."
+  },
+  "no-overtaking-by-heavy-goods-vehicles": {
+    "name_fr": "Interdiction de dépasser pour les poids lourds",
+    "name_ar": "ممنوع التجاوز على الشاحنات",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit aux véhicules affectés au transport de marchandises dépassant le tonnage autorisé d'effectuer un dépassement.",
+    "explanation_ar": "تمنع شاحنات نقل البضائع من القيام بعملية التجاوز في هذا المقطع الطرقي."
+  },
+  "no-parking": {
+    "name_fr": "Stationnement interdit",
+    "name_ar": "ممنوع التوقف (الركن)",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit de stationner sur le côté de la chaussée concerné. Un arrêt bref pour embarquer/débarquer reste toléré s'il ne gêne pas la circulation.",
+    "explanation_ar": "تمنع ركن المركبة في الجهة المعنية من الطريق، مع إمكانية التوقف المؤقت لإنزال أو إركاب المسافرين دون عرقلة السير."
+  },
+  "no-pedestrians": {
+    "name_fr": "Accès interdit aux piétons",
+    "name_ar": "ممنوع مرور الراجلين",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit aux piétons de s'engager sur cette chaussée ou ce passage pour des raisons de sécurité.",
+    "explanation_ar": "تمنع مرور الراجلين في هذا الطريق أو المقطع حفاظاً على سلامتهم."
+  },
+  "no-right-turn": {
+    "name_fr": "Interdiction de tourner à droite",
+    "name_ar": "ممنوع الانعطاف إلى اليمين",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit aux conducteurs de tourner à droite à la prochaine intersection.",
+    "explanation_ar": "تمنع السائقين من الانعطاف نحو اليمين عند التقاطع القادم."
+  },
+  "no-stopping": {
+    "name_fr": "Arrêt et stationnement interdits",
+    "name_ar": "ممنوع الوقوف والتوقف",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit strictement tout arrêt (même bref) et tout stationnement de véhicules sur le côté de la route concerné.",
+    "explanation_ar": "تمنع منعاً تاماً الوقوف ولو للحظات قصيرة وكذلك ركن المركبة في هذا الجانب من الطريق."
+  },
+  "no-u-turn": {
+    "name_fr": "Interdiction de faire demi-tour",
+    "name_ar": "ممنوع القيام بنصف دورة",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit d'effectuer un demi-tour sur la chaussée jusqu'à la prochaine intersection.",
+    "explanation_ar": "تمنع السائق من القيام بنصف دورة والرجوع في الاتجاه المعاكس."
+  },
+  "no-vehicles-carrying-dangerous-goods": {
+    "name_fr": "Accès interdit aux véhicules transportant des matières dangereuses",
+    "name_ar": "ممنوع مرور المركبات الناقلة للمواد الخطيرة",
+    "category_fr": "Signalisation d'interdiction",
+    "category_ar": "علامة منع",
+    "explanation_fr": "Interdit le passage aux véhicules transportant des marchandises inflammables, explosives ou toxiques.",
+    "explanation_ar": "تمنع مرور الشاحنات والمركبات التي تنقل مواد خطيرة أو قابلة للاشتعال أو الانفجار."
+  },
+  "one-way-left": {
+    "name_fr": "Circulation à sens unique vers la gauche",
+    "name_ar": "طريق ذو اتجاه واحد نحو اليسار",
+    "category_fr": "Signalisation d'indication",
+    "category_ar": "علامة إرشاد",
+    "explanation_fr": "Indique que tous les véhicules circulent uniquement dans le sens indiqué (vers la gauche).",
+    "explanation_ar": "تشير إلى أن حركة السير في هذا الطريق تسير في اتجاه واحد فقط نحو اليسار."
+  },
+  "one-way-right": {
+    "name_fr": "Circulation à sens unique vers la droite",
+    "name_ar": "طريق ذو اتجاه واحد نحو اليمين",
+    "category_fr": "Signalisation d'indication",
+    "category_ar": "علامة إرشاد",
+    "explanation_fr": "Indique que la chaussée est à sens unique dans la direction de la flèche (vers la droite).",
+    "explanation_ar": "تشير إلى أن حركة السير في هذا الطريق تسير في اتجاه واحد فقط نحو اليمين."
+  },
+  "other-danger": {
+    "name_fr": "Autre danger (prudence renforcée)",
+    "name_ar": "انتباه: خطر غير محدد",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Signale un danger particulier sur la route (souvent précisé par un panonceau). Réduisez votre vitesse et redoublez de vigilance.",
+    "explanation_ar": "تنبه إلى وجود خطر غير محدد برمز خاص على الطريق، وغالباً ما يُوضح بلوحة إضافية. يجب تخفيض السرعة وأخذ الحيطة."
+  },
+  "parking": {
+    "name_fr": "Aire de stationnement autorisée (Parking)",
+    "name_ar": "موقف للسيارات (باركينغ)",
+    "category_fr": "Signalisation d'indication",
+    "category_ar": "علامة إرشاد",
+    "explanation_fr": "Indique un emplacement aménagé et autorisé pour le stationnement des véhicules.",
+    "explanation_ar": "تشير إلى مكان مخصص ومسموح فيه بركن السيارات."
+  },
+  "pedestrians-crossing": {
+    "name_fr": "Passage pour piétons",
+    "name_ar": "ممر الراجلين",
+    "category_fr": "Signalisation de danger / indication",
+    "category_ar": "علامة خطر / إرشاد",
+    "explanation_fr": "Signale ou annonce un passage protégé pour les piétons. Ralentissez et cédez impérativement le passage aux piétons engagés ou s'apprêtant à traverser.",
+    "explanation_ar": "تشير إلى ممر خاص بالراجلين. يجب تخفيض السرعة وإعطاء حق الأسبقية للراجلين الذين يعبرون الطريق أو يستعدون للعبور."
+  },
+  "pedestrians-only": {
+    "name_fr": "Chemin obligatoire pour piétons",
+    "name_ar": "ممر إجباري للراجلين",
+    "category_fr": "Signalisation d'obligation",
+    "category_ar": "علامة إجبار",
+    "explanation_fr": "Voie exclusivement réservée aux piétons. Tout autre usager (cycles, véhicules) y est interdit.",
+    "explanation_ar": "مسار مخصص وإجباري للراجلين فقط، ويُمنع فيه سير المركبات والدراجات."
+  },
+  "priority-route-at-intersection": {
+    "name_fr": "Route prioritaire",
+    "name_ar": "طريق ذات أولوية",
+    "category_fr": "Signalisation de priorité",
+    "category_ar": "علامة أسبقية",
+    "explanation_fr": "Indique que vous circulez sur une route prioritaire aux intersections suivantes jusqu'au panneau de fin de priorité.",
+    "explanation_ar": "تشير إلى أنك تسير في طريق ذات أولوية في التقاطعات المقبلة إلى غاية ظهور علامة نهاية الأولوية."
+  },
+  "road-bump": {
+    "name_fr": "Cassis ou dos-d'âne (ralentisseur)",
+    "name_ar": "انتباه: مخفض السرعة (حدبة)",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Annonce un ralentisseur ou une déformation prononcée de la chaussée. Ralentissez avant de franchir l'obstacle pour préserver le véhicule et le contrôle.",
+    "explanation_ar": "تنبه إلى وجود مخفض سرعة أو حدبة على الطريق. يجب تخفيض السرعة قبل عبورها للحفاظ على توازن المركبة."
+  },
+  "road-narrows": {
+    "name_fr": "Chaussée rétrécie des deux côtés",
+    "name_ar": "انتباه: ضيق الطريق من الجانبين",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Annonce un rétrécissement symétrique de la route des deux côtés. Réduisez votre vitesse et évitez de dépasser.",
+    "explanation_ar": "تنبه إلى ضيق عرض الطريق من الجهتين معاً. يجب تخفيض السرعة وتفادي التجاوز."
+  },
+  "road-narrows-left": {
+    "name_fr": "Chaussée rétrécie par la gauche",
+    "name_ar": "انتباه: ضيق الطريق من اليسار",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Annonce un rétrécissement de la voie sur le côté gauche. Adaptez votre trajectoire et maintenez les distances de sécurité.",
+    "explanation_ar": "تنبه إلى ضيق الطريق من الجهة اليسرى. يجب تعديل المسار والالتزام باليمين مع تخفيض السرعة."
+  },
+  "road-narrows-right": {
+    "name_fr": "Chaussée rétrécie par la droite",
+    "name_ar": "انتباه: ضيق الطريق من اليمين",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Annonce un rétrécissement de la voie sur le côté droit. Rabattez-vous prudemment et cédez le passage si votre voie est interrompue.",
+    "explanation_ar": "تنبه إلى ضيق الطريق من الجهة اليمنى. يجب توخي الحذر والاندماج بسلاسة مع حركة السير."
+  },
+  "roadworks": {
+    "name_fr": "Travaux sur la chaussée",
+    "name_ar": "انتباه: أشغال على الطريق",
+    "category_fr": "Signalisation temporaire de danger",
+    "category_ar": "علامة خطر مؤقتة",
+    "explanation_fr": "Signale un chantier ou des travaux routiers à proximité. Ralentissez, respectez la signalisation temporaire et veillez à la sécurité des agents.",
+    "explanation_ar": "تنبه إلى وجود أوراش وأشغال عمومية على الطريق. يجب تخفيض السرعة واحترام التشوير المؤقت والانتباه للعمال."
+  },
+  "roundabout": {
+    "name_fr": "Carrefour à sens giratoire",
+    "name_ar": "مدار طرقي (رومبوان)",
+    "category_fr": "Signalisation de danger / priorité",
+    "category_ar": "علامة خطر / أسبقية",
+    "explanation_fr": "Annonce un rond-point. Ralentissez à l'approche et cédez le passage aux usagers déjà engagés sur l'anneau giratoire venant de la gauche.",
+    "explanation_ar": "تعلن عن الاقتراب من مدار طرقي. يجب تخفيض السرعة وإعطاء حق الأسبقية للمركبات التي تسير داخل المدار والقادمة من اليسار."
+  },
+  "slippery-road-surface": {
+    "name_fr": "Chaussée particulièrement glissante",
+    "name_ar": "انتباه: طريق زلقة",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Signale un revêtement pouvant devenir glissant (pluie, boue, verglas, huile). Réduisez votre vitesse, augmentez les distances et évitez les freinages brusques.",
+    "explanation_ar": "تنبه إلى أن سطح الطريق زلق خاصة عند المطر. يجب خفض السرعة ومضاعفة مسافة الأمان وتفادي الفرملة المفاجئة."
+  },
+  "stop": {
+    "name_fr": "Arrêt obligatoire (STOP)",
+    "name_ar": "علامة قف (توقف إجباري)",
+    "category_fr": "Signalisation de priorité",
+    "category_ar": "علامة أسبقية",
+    "explanation_fr": "Impose un arrêt complet et absolu à la ligne d'effet ou à la limite de l'intersection, même en l'absence de trafic, puis céder le passage à tous les véhicules.",
+    "explanation_ar": "تفرض التوقف التام والكامل عند خط الوقوف أو مدخل التقاطع حتى لو كانت الطريق خالية، ثم إعطاء الأسبقية لجميع المركبات قبل الانطلاق."
+  },
+  "traffic-signals": {
+    "name_fr": "Annonce de feux tricolores",
+    "name_ar": "انتباه: أضواء ثلاثية لتنظيم المرور",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Signale la présence imminente de feux de signalisation lumineux. Préparez-vous à ralentir et à vous arrêter au feu rouge ou orange.",
+    "explanation_ar": "تنبه إلى وجود إشارات ضوئية ثلاثية أمامك. يجب الاستعداد لتخفيض السرعة والتوقف عند الإشارة الحمراء."
+  },
+  "two-way-traffic": {
+    "name_fr": "Circulation dans les deux sens",
+    "name_ar": "انتباه: السير في الاتجاهين",
+    "category_fr": "Signalisation de danger",
+    "category_ar": "علامة خطر",
+    "explanation_fr": "Signale la fin d'une section à sens unique et le retour à une circulation à double sens. Tenez bien votre droite.",
+    "explanation_ar": "تنبه إلى أن حركة المرور تصبح في الاتجاهين معاً بعد مقطع ذي اتجاه واحد. يجب التزام اليمين والحذر عند التجاوز."
+  },
+  "yield": {
+    "name_fr": "Cédez le passage",
+    "name_ar": "إعطاء حق الأسبقية",
+    "category_fr": "Signalisation de priorité",
+    "category_ar": "علامة أسبقية",
+    "explanation_fr": "Vous oblige à ralentir et à céder le passage aux véhicules circulant sur la voie abordée, sans arrêt obligatoire si la voie est libre.",
+    "explanation_ar": "تُلزم السائق بتخفيض السرعة وإعطاء حق الأسبقية للمركبات المارة في الطريق الرئيسي، دون إجبارية التوقف التام إذا كانت الطريق خالية."
+  }
+}

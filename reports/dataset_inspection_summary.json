@@ -1,0 +1,86 @@
+{
+  "crops_folder": "C:\\Users\\amine\\Documents\\BIBD2026\\P-web\\MoroccoSignAI\\data\\interim\\hf_crops",
+  "extracted_shards_count": 7,
+  "extracted_shards": [
+    "data/test-00000-of-00002.parquet",
+    "data/test-00001-of-00002.parquet",
+    "data/train-00000-of-00015.parquet",
+    "data/train-00001-of-00015.parquet",
+    "data/train-00002-of-00015.parquet",
+    "data/train-00003-of-00015.parquet",
+    "data/validation-00000-of-00002.parquet"
+  ],
+  "split_counts_on_disk": {
+    "train": 2850,
+    "val": 656,
+    "test": 1331
+  },
+  "total_images_on_disk": 4837,
+  "readable_images": 4837,
+  "corrupted_images": 0,
+  "unique_classes_extracted": 71,
+  "top_10_classes": {
+    "Guide_Sign": {
+      "train": 331,
+      "val": 77,
+      "test": 154,
+      "total": 562
+    },
+    "pedestrians-crossing": {
+      "train": 281,
+      "val": 52,
+      "test": 131,
+      "total": 464
+    },
+    "yield": {
+      "train": 228,
+      "val": 37,
+      "test": 94,
+      "total": 359
+    },
+    "stop": {
+      "train": 159,
+      "val": 36,
+      "test": 61,
+      "total": 256
+    },
+    "no-stopping": {
+      "train": 146,
+      "val": 27,
+      "test": 47,
+      "total": 220
+    },
+    "no-parking": {
+      "train": 120,
+      "val": 21,
+      "test": 71,
+      "total": 212
+    },
+    "no-entry": {
+      "train": 110,
+      "val": 36,
+      "test": 59,
+      "total": 205
+    },
+    "parking": {
+      "train": 88,
+      "val": 20,
+      "test": 47,
+      "total": 155
+    },
+    "keep-right": {
+      "train": 91,
+      "val": 16,
+      "test": 43,
+      "total": 150
+    },
+    "maximum-speed-limit-40": {
+      "train": 68,
+      "val": 23,
+      "test": 33,
+      "total": 124
+    }
+  },
+  "gallery_path": "C:\\Users\\amine\\Documents\\BIBD2026\\P-web\\MoroccoSignAI\\reports\\dataset_samples.png",
+  "distribution_chart_path": "C:\\Users\\amine\\Documents\\BIBD2026\\P-web\\MoroccoSignAI\\reports\\dataset_class_distribution.png"
+}
