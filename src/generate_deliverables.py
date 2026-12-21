@@ -55,6 +55,14 @@ def load_experiment_artifacts() -> dict:
         if not p.exists():
             raise FileNotFoundError(f"Required experiment artifact missing: {p}")
         loaded[k] = json.loads(p.read_text(encoding="utf-8"))
+    comp_path = REPORTS_DIR / "model_comparison.json"
+    active_path = MODELS_DIR / "active_model.json"
+    loaded["comparison"] = (
+        json.loads(comp_path.read_text(encoding="utf-8")) if comp_path.exists() else {}
+    )
+    loaded["active_model"] = (
+        json.loads(active_path.read_text(encoding="utf-8")) if active_path.exists() else {}
+    )
     return loaded
 
 
@@ -350,15 +358,62 @@ def build_pdf_report(art: dict, out_path: Path) -> None:
     story.append(_styled_table(top_bottom, col_widths=[6.0 * cm, 2.5 * cm, 2.5 * cm, 2.5 * cm, 2.5 * cm]))
     story.append(Spacer(1, 0.3 * cm))
 
+    comp = art.get("comparison", {})
+    comp_models = comp.get("models", [])
+    if comp_models:
+        story.append(Paragraph("8b. Multi-Model Benchmark & Automated Deployment Selection", h1))
+        story.append(
+            Paragraph(
+                f"To benchmark our custom from-scratch MoroccoSignCNN against complementary paradigms under identical "
+                f"leakage-free splits and calibration rules, we trained and evaluated two additional algorithms: "
+                f"(1) MobileNetV3-Small (ImageNet transfer learning fine-tuned on 64x64 Moroccan crops) and "
+                f"(2) HOG + Spatial HSV Color Histograms + PCA(256) + Calibrated RBF SVM. "
+                f"Using the composite score (0.45 * Test Acc + 0.35 * Macro-F1 + 0.20 * MRSC-V Dashcam Acc), "
+                f"the selected production model is {comp.get('best_model_name', 'MoroccoSignCNN')}.",
+                body,
+            )
+        )
+        comp_rows = [["Model", "Test Acc", "Macro-F1", "Selective", "MRSC-V", "OOD Rej.", "CPU ms", "Score", "Active"]]
+        for m in comp_models:
+            mr = m.get("external_mrscv_dashcam", {})
+            comp_rows.append(
+                [
+                    m["display_name"],
+                    f"{m['test_accuracy']*100:.2f}%",
+                    f"{m['test_macro_f1']*100:.2f}%",
+                    f"{m['test_selective_accuracy']*100:.2f}%",
+                    f"{mr.get('dashcam_overall_acc', 0)*100:.2f}%",
+                    f"{mr.get('ood_rejection_rate', 0)*100:.1f}%",
+                    f"{m['cpu_latency_ms']:.1f}",
+                    f"{m['selection_score']:.4f}",
+                    "YES" if m.get("is_best") else "No",
+                ]
+            )
+        story.append(
+            _styled_table(
+                comp_rows,
+                col_widths=[4.0 * cm, 1.6 * cm, 1.6 * cm, 1.6 * cm, 1.6 * cm, 1.6 * cm, 1.5 * cm, 1.7 * cm, 1.3 * cm],
+            )
+        )
+        story.append(Spacer(1, 0.3 * cm))
+        for fig_name, cap_text in [
+            ("11_model_comparison_metrics.png", "Figure 11: Multi-model comparison across Test, Macro-F1, Selective, and MRSC-V dashcam benchmarks."),
+            ("12_model_comparison_tradeoff.png", "Figure 12: Single-image CPU inference latency and OOD rejection comparison."),
+        ]:
+            p = FIGURES_DIR / fig_name
+            if p.exists():
+                story.append(_rl_image(p, max_w_cm=16.2, max_h_cm=9.0))
+                story.append(Paragraph(cap_text, caption))
+
     # 9. Application Architecture
     story.append(Paragraph("9. Web Application Architecture", h1))
     story.append(
         Paragraph(
             "The production web application pairs a FastAPI inference backend (backend/app.py) with a responsive "
             "React + Vite + Tailwind CSS frontend (frontend/src/App.jsx). Uploaded or webcam-captured images are "
-            "validated, transformed identically to validation preprocessing, passed through the loaded MoroccoSignCNN "
-            "checkpoint, checked against calibrated confidence and normalized Shannon entropy thresholds, and enriched "
-            "with bilingual French and Arabic Code de la Route explanations from backend/sign_catalog.json.",
+            "validated, transformed identically to validation preprocessing, passed through the active winning model "
+            "selected in models/active_model.json, checked against calibrated confidence and normalized Shannon entropy thresholds, "
+            "and enriched with bilingual French and Arabic Code de la Route explanations from backend/sign_catalog.json.",
             body,
         )
     )
@@ -548,19 +603,45 @@ def build_pptx_presentation(art: dict, out_path: Path) -> None:
     if p10.exists():
         s10.shapes.add_picture(str(p10), Inches(6.0), Inches(1.45), width=Inches(6.8))
 
+    comp = art.get("comparison", {})
+    comp_models = comp.get("models", [])
+    if comp_models:
+        s10b = prs.slides.add_slide(blank_layout)
+        add_header(
+            s10b,
+            "10. Multi-Model Benchmark & Automated Best-Model Selection",
+            f"Active deployed winner: {comp.get('best_model_name', 'MoroccoSignCNN')}",
+        )
+        comp_bullets = []
+        for m in comp_models:
+            mr = m.get("external_mrscv_dashcam", {})
+            tag = " [ACTIVE]" if m.get("is_best") else ""
+            comp_bullets.append(
+                f"{m['display_name']}{tag}: Test {m['test_accuracy']*100:.2f}% | "
+                f"F1 {m['test_macro_f1']*100:.2f}% | MRSC-V {mr.get('dashcam_overall_acc', 0)*100:.2f}% | "
+                f"{m['cpu_latency_ms']:.1f} ms (Score {m['selection_score']:.4f})"
+            )
+        add_bullets(s10b, comp_bullets, left=0.6, top=1.35, width=12.1, height=2.2, font_pt=14)
+        p11 = FIGURES_DIR / "11_model_comparison_metrics.png"
+        p12 = FIGURES_DIR / "12_model_comparison_tradeoff.png"
+        if p11.exists():
+            s10b.shapes.add_picture(str(p11), Inches(0.6), Inches(3.45), width=Inches(6.0))
+        if p12.exists():
+            s10b.shapes.add_picture(str(p12), Inches(6.8), Inches(3.45), width=Inches(5.9))
+
     # Slide 11: Full-Stack Web Application
     s11 = prs.slides.add_slide(blank_layout)
-    add_header(s11, "10. Full-Stack Web Application Architecture", "FastAPI inference service + React/Vite/Tailwind bilingual UI")
+    add_header(s11, "11. Full-Stack Web Application Architecture", "FastAPI inference service + React/Vite/Tailwind bilingual UI")
     add_bullets(s11, [
-        "Backend (FastAPI): Loads best PyTorch checkpoint, exposes /api/health, /api/classes, /api/predict, and /api/test-samples.",
+        "Backend (FastAPI): Automatically deploys the best benchmarked model (models/active_model.json), exposes /api/health, /api/classes, /api/predict, /api/model-stats, and /api/dataset-preview.",
         "Bilingual Knowledge Base (sign_catalog.json): Maps each Moroccan class to its French & Arabic name, category, and Code de la Route rule.",
-        "Frontend (React + Vite + Tailwind CSS): Moroccan-inspired identity, drag-and-drop upload, live camera capture, RTL Arabic layout, confidence & entropy telemetry.",
+        "Frontend (React + Vite + Tailwind CSS): Editorial Moroccan aesthetic, 3-model comparison dashboard, live camera capture, RTL Arabic layout, confidence & entropy telemetry.",
         "Safety UX: Clear warning banner whenever confidence or entropy triggers the Unknown/Uncertain safeguard.",
     ])
 
     # Slide 12: Limitations & Conclusion
     s12 = prs.slides.add_slide(blank_layout)
-    add_header(s12, "11. Limitations, Future Work & Conclusion", "Honest academic assessment and roadmap")
+    add_header(s12, "12. Limitations, Future Work & Conclusion", "Honest academic assessment and roadmap")
     add_bullets(s12, [
         "Current scope: Crop-level classification of well-represented Moroccan sign classes; wide-angle street photos require a prior sign detector.",
         "Domain shift: Expanding purely Moroccan night/rain training captures will narrow the gap between Mapillary-blended training data and local dashcams.",

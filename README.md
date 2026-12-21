@@ -11,8 +11,16 @@ MoroccoSign AI is an end-to-end academic computer vision and full-stack web appl
 - **Primary Dataset:** [`afyfbadreddine77/moroccan-traffic-signs`](https://huggingface.co/datasets/afyfbadreddine77/moroccan-traffic-signs) (`CC BY-NC-SA 4.0`, 13,440 annotated boxes across 71 classes)
   - Cleaned & standardized to **9,104 crops** across **36 well-represented classes** (`train`: 7,288 | `val`: 914 | `test`: 902), strictly preserving original split boundaries with zero `image_id` or hash leakage.
   - All 35 excluded classes (`Guide_Sign` directional boards + rare classes `< 75` clean samples) are documented in [`reports/excluded_classes_report.md`](reports/excluded_classes_report.md).
-- **Model Architecture:** `MoroccoSignCNN` (`src/model.py`), a single custom CNN trained strictly **from scratch** on CPU (`506,948` trainable parameters, `64×64` RGB input, BatchNorm, Dropout2d/Dropout, AdamW, `ReduceLROnPlateau`, Early Stopping, domain-safe augmentations without horizontal flipping).
-- **Held-Out Test Performance (`n = 902`):**
+- **Primary Model (Deployed Winner):** `MoroccoSignCNN` (`src/model.py`), a custom 4-block CNN trained strictly **from scratch** on CPU (`506,948` trainable parameters, `64×64` RGB input, BatchNorm, Dropout2d/Dropout, AdamW, `ReduceLROnPlateau`, Early Stopping, domain-safe augmentations without horizontal flipping).
+- **3-Model Fair Comparison & Automated Selection (`src/compare_models.py`, `models/active_model.json`):**
+
+| Model | Family | Test Acc | Macro-F1 | Selective Acc | MRSC-V Dashcam | CPU Latency | Score | Deployed |
+|---|---|---:|---:|---:|---:|---:|---:|:---:|
+| **MoroccoSignCNN (Scratch)** | Custom 4-Block CNN | **98.89%** | **98.18%** | **99.66%** | **98.28%** | **11.1 ms** | **0.9852** | Yes |
+| **MobileNetV3-Small** | Pretrained Transfer CNN | 97.34% | 95.95% | 99.18% | 96.31% | 24.5 ms | 0.9665 | No |
+| **HOG + HSV + RBF SVM** | Classical CV + PCA-256 | 92.35% | 89.78% | 95.33% | 86.95% | 75.8 ms | 0.9037 | No |
+
+- **Winning Model Held-Out Test Performance (`MoroccoSignCNN`, `n = 902`):**
   - **Accuracy:** **98.89%** (**99.89%** Top-3 Accuracy)
   - **Macro Precision / Recall / F1:** **98.31%** / **98.22%** / **98.18%**
   - **Weighted F1:** **98.90%**
@@ -66,8 +74,13 @@ python -m src.preprocessing
 # 3. Train MoroccoSignCNN from scratch
 python -m src.train --epochs 24 --batch-size 64 --lr 0.002 --patience 6 --img-size 64
 
-# 4. Evaluate on held-out test split + MRSC-V dashcams and calibrate uncertainty thresholds
+# 4. Evaluate custom CNN on held-out test split + MRSC-V dashcams
 python -m src.evaluate
+
+# 5. Train MobileNetV3-Small & HOG+HSV+RBF SVM, compare all 3 models, and deploy winner
+python -m src.train_hog_svm
+python -m src.train_mobilenet --epochs 14 --batch-size 64 --lr 0.001 --patience 4 --img-size 64
+python -m src.compare_models
 ```
 
 ### 3. Run the Web Application (Backend + Frontend)

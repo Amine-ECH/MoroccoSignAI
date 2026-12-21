@@ -1,7 +1,7 @@
 # MoroccoSign AI — Project Progress Tracker
 
-**Last Updated:** 2026-12-12  
-**Current Phase:** PHASE 10 — Final Validation & Defense Preparation (COMPLETE)
+**Last Updated:** 2026-12-21  
+**Current Phase:** PHASE 10 — Multi-Model Benchmarking, Automated Deployment & Final Validation (COMPLETE)
 
 ---
 
@@ -34,9 +34,10 @@
   - Zero-shot accuracy (`n = 406` matched crops): **98.28%** overall | **99.20%** selective (`91.87%` coverage)
   - OOD rejection (`n = 24` unseen classes & `9999_other_sign`): **45.83%** rejected safely (+ **100%** on blank/low-detail inputs)
 - **Deliverables Generated:**
+  - Multi-Model Comparison Report & Charts: `reports/model_comparison.md`, `reports/model_comparison.json`, `reports/figures/11_model_comparison_metrics.png`, `reports/figures/12_model_comparison_tradeoff.png`, `models/active_model.json` (`MoroccoSignCNN` selected automatically at score `0.9852` over `MobileNetV3-Small` at `0.9665` and `HOG + HSV + RBF SVM` at `0.9037`).
   - Academic PDF Report: `reports/MoroccoSignAI_Academic_Report.pdf`
   - PowerPoint Presentation: `presentation/MoroccoSignAI_Presentation.pptx`
   - Defense Speech & Jury Q&A: `presentation/defense_speech.md`, `presentation/jury_qa.md`
   - Executed Notebooks: `notebooks/01_dataset_exploration.ipynb`, `02_data_preprocessing.ipynb`, `03_model_training.ipynb`
-  - Full-Stack Web App: FastAPI (`backend/app.py` with `/api/model-stats`, `/api/dataset-preview`, `/api/figures/{filename}`) + redesigned editorial React/Vite/Tailwind UI (`frontend/dist/`, `frontend/src/App.jsx`) with **Statistiques & Dataset** tab, real evaluation diagrams, Train/Val/Test split bar, and 5/10-row dataset preview table.
-  - Tests: `12/12` `pytest` passing + live `uvicorn` E2E verification passing.
+  - Full-Stack Web App: FastAPI (`backend/app.py` with active-model auto-loading, `/api/health`, `/api/model-stats`, `/api/dataset-preview`, `/api/figures/{filename}`) + redesigned editorial React/Vite/Tailwind UI (`frontend/dist/`, `frontend/src/App.jsx`) with **Statistiques & Dataset** tab, 3-model comparison table, evaluation diagrams, Train/Val/Test split bar, and 5/10-row dataset preview table.
+  - Tests: `pytest` + live `uvicorn` E2E verification.

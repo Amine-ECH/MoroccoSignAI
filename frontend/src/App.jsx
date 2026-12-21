@@ -360,6 +360,10 @@ export default function App() {
   const totalSplit = Math.max((splits.train || 0) + (splits.val || 0) + (splits.test || 0), 1)
   const ev = modelStats?.evaluation || {}
   const tr = modelStats?.training || {}
+  const comparison = modelStats?.comparison || null
+  const comparisonModels = comparison?.models || []
+  const activeComp =
+    comparisonModels.find((m) => m.is_best) || comparisonModels[0] || null
   const activeFigure = modelStats?.figures?.[selectedFigureIdx]
 
   return (
@@ -406,7 +410,7 @@ export default function App() {
                   }`}
                 />
                 {health?.model_loaded
-                  ? `CNN prêt · ${health.num_classes} classes (${health.device.toUpperCase()})`
+                  ? `${health.active_model_name || 'Modèle prêt'} · ${health.num_classes} classes (${health.device.toUpperCase()})`
                   : 'Modèle hors ligne'}
               </span>
             </div>
@@ -582,7 +586,7 @@ export default function App() {
                   >
                     {analyzing ? (
                       <>
-                        <Loader2 className="h-4 w-4 animate-spin" /> Inférence CNN en cours...
+                        <Loader2 className="h-4 w-4 animate-spin" /> Inférence IA en cours...
                       </>
                     ) : (
                       <>
@@ -629,7 +633,7 @@ export default function App() {
                       En attente d&apos;une image à analyser
                     </p>
                     <p className="text-xs text-muted mt-1 max-w-md">
-                      Importez une photo de panneau routier ou choisissez un échantillon réel du jeu de test ci-dessous pour exécuter MoroccoSignCNN.
+                      Importez une photo de panneau routier ou choisissez un échantillon réel du jeu de test ci-dessous pour exécuter le modèle actif ({health?.active_model_name || 'MoroccoSign AI'}).
                     </p>
                     <p className="text-xs text-muted mt-2 font-arabic" dir="rtl">
                       أدخل صورة علامة مرور مغربية لعرض الاسم والفئة والشرح باللغتين العربية والفرنسية
@@ -660,6 +664,7 @@ export default function App() {
                         <h3 className="text-base font-bold text-ink mt-1">{result.name_fr}</h3>
                         <p className="text-xs font-mono text-muted mt-1.5">
                           class: {result.predicted_class}
+                          {result.model_name ? ` · via ${result.model_name}` : ''}
                         </p>
                       </div>
 
@@ -798,10 +803,10 @@ export default function App() {
                   Précision Test (n={ev.test_samples || 0})
                 </div>
                 <div className="mt-1 text-2xl font-bold font-mono tabular-nums text-cedar">
-                  {((ev.test_accuracy || 0) * 100).toFixed(2)}%
+                  {(((activeComp?.test_accuracy ?? ev.test_accuracy) || 0) * 100).toFixed(2)}%
                 </div>
                 <div className="mt-1 text-xs text-muted font-mono">
-                  Top-3: {((ev.test_top3_accuracy || 0) * 100).toFixed(2)}%
+                  Top-3: {(((activeComp?.test_top3_accuracy ?? ev.test_top3_accuracy) || 0) * 100).toFixed(2)}%
                 </div>
               </div>
 
@@ -810,10 +815,10 @@ export default function App() {
                   Macro-F1 / Sélective
                 </div>
                 <div className="mt-1 text-2xl font-bold font-mono tabular-nums text-ink">
-                  {((ev.test_macro_f1 || 0) * 100).toFixed(2)}%
+                  {(((activeComp?.test_macro_f1 ?? ev.test_macro_f1) || 0) * 100).toFixed(2)}%
                 </div>
                 <div className="mt-1 text-xs text-muted font-mono">
-                  Sélective: {((ev.test_selective_accuracy || 0) * 100).toFixed(2)}%
+                  Sélective: {(((activeComp?.test_selective_accuracy ?? ev.test_selective_accuracy) || 0) * 100).toFixed(2)}%
                 </div>
               </div>
 
@@ -822,25 +827,105 @@ export default function App() {
                   Dashcam Maroc (MRSC-V)
                 </div>
                 <div className="mt-1 text-2xl font-bold font-mono tabular-nums text-crimson">
-                  {((ev.external_mrscv_dashcam?.dashcam_overall_acc || 0) * 100).toFixed(2)}%
+                  {(((activeComp?.external_mrscv_dashcam?.dashcam_overall_acc ?? ev.external_mrscv_dashcam?.dashcam_overall_acc) || 0) * 100).toFixed(2)}%
                 </div>
                 <div className="mt-1 text-xs text-muted font-mono">
-                  Zero-shot n={ev.external_mrscv_dashcam?.matched_known_crops || 0}
+                  Zero-shot n={(activeComp?.external_mrscv_dashcam?.matched_known_crops ?? ev.external_mrscv_dashcam?.matched_known_crops) || 0}
                 </div>
               </div>
 
               <div className="hairline-card p-4">
                 <div className="text-[11px] font-mono uppercase tracking-wider text-muted">
-                  Architecture CNN
+                  Modèle Déployé (Actif)
                 </div>
-                <div className="mt-1 text-2xl font-bold font-mono tabular-nums text-ink">
-                  {((tr.total_parameters || 0) / 1000).toFixed(1)}k
+                <div className="mt-1 text-base font-bold text-ink truncate" title={activeComp?.display_name || tr.model_name}>
+                  {activeComp?.display_name || tr.model_name || 'MoroccoSignCNN'}
                 </div>
                 <div className="mt-1 text-xs text-muted font-mono">
-                  params · {tr.img_size || 64}×{tr.img_size || 64} RGB · Ep {tr.best_epoch || '-'}
+                  {activeComp?.param_count
+                    ? `${(activeComp.param_count / 1000).toFixed(1)}k params · ${activeComp.cpu_latency_ms} ms`
+                    : `${((tr.total_parameters || 0) / 1000).toFixed(1)}k params · Ep ${tr.best_epoch || '-'}`}
                 </div>
               </div>
             </section>
+
+            {/* 3-Model Comparison Table */}
+            {comparisonModels.length > 0 && (
+              <section className="hairline-card overflow-hidden">
+                <div className="px-5 py-3.5 bg-recessed/60 border-b border-hairline flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-base font-bold text-ink">
+                      Comparaison Multi-Modèles &amp; Sélection du Meilleur Modèle
+                    </h2>
+                    <p className="text-xs text-muted">
+                      Évaluation équitable sur le même jeu de test (n={ev.test_samples || 902}) et dashcams marocaines (MRSC-V) ·{' '}
+                      <span className="font-mono">0.45·Acc + 0.35·F1 + 0.20·MRSC-V</span>
+                    </p>
+                  </div>
+                  {comparison?.best_model_name && (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono border border-cedar/40 bg-cedar/10 text-cedar rounded-sm">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      Actif : {comparison.best_model_name}
+                    </span>
+                  )}
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-hairline bg-paper font-mono text-[11px] uppercase text-muted">
+                        <th className="py-2.5 px-3">Modèle</th>
+                        <th className="py-2.5 px-3">Test Acc</th>
+                        <th className="py-2.5 px-3">Top-3</th>
+                        <th className="py-2.5 px-3">Macro-F1</th>
+                        <th className="py-2.5 px-3">Sélective</th>
+                        <th className="py-2.5 px-3">Dashcam MRSC-V</th>
+                        <th className="py-2.5 px-3">Rejet OOD</th>
+                        <th className="py-2.5 px-3">Latence CPU</th>
+                        <th className="py-2.5 px-3">Score</th>
+                        <th className="py-2.5 px-3">Statut</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-hairline font-mono tabular-nums">
+                      {comparisonModels.map((m) => (
+                        <tr
+                          key={m.model_id}
+                          className={m.is_best ? 'bg-cedar/5 font-medium' : 'hover:bg-paper/70'}
+                        >
+                          <td className="py-2.5 px-3 font-sans">
+                            <div className="font-semibold text-ink">{m.display_name}</div>
+                            <div className="text-[11px] text-muted">{m.family}</div>
+                          </td>
+                          <td className="py-2.5 px-3 text-ink">{(m.test_accuracy * 100).toFixed(2)}%</td>
+                          <td className="py-2.5 px-3 text-muted">{(m.test_top3_accuracy * 100).toFixed(2)}%</td>
+                          <td className="py-2.5 px-3 text-ink">{(m.test_macro_f1 * 100).toFixed(2)}%</td>
+                          <td className="py-2.5 px-3 text-muted">{(m.test_selective_accuracy * 100).toFixed(2)}%</td>
+                          <td className="py-2.5 px-3 text-ink">
+                            {((m.external_mrscv_dashcam?.dashcam_overall_acc || 0) * 100).toFixed(2)}%
+                          </td>
+                          <td className="py-2.5 px-3 text-muted">
+                            {((m.external_mrscv_dashcam?.ood_rejection_rate || 0) * 100).toFixed(1)}%
+                          </td>
+                          <td className="py-2.5 px-3 text-muted">{m.cpu_latency_ms.toFixed(1)} ms</td>
+                          <td className="py-2.5 px-3 font-bold text-ink">{m.selection_score.toFixed(4)}</td>
+                          <td className="py-2.5 px-3">
+                            {m.is_best ? (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] uppercase border border-cedar/40 bg-cedar/10 text-cedar rounded-sm">
+                                Déployé
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center px-2 py-0.5 text-[10px] uppercase border border-hairline bg-paper text-muted rounded-sm">
+                                Comparé
+                              </span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
 
             {/* Train / Validation / Test Split Breakdown */}
             <section className="hairline-card p-5 space-y-4">

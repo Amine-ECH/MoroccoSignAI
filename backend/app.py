@@ -14,7 +14,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 
-from src.predict import DEFAULT_CATALOG, DEFAULT_CHECKPOINT, SignPredictor
+from src.predict import DEFAULT_ACTIVE_MODEL, DEFAULT_CATALOG, DEFAULT_CHECKPOINT, SignPredictor
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MODELS_DIR = PROJECT_ROOT / "models"
@@ -28,12 +28,9 @@ state: dict[str, Any] = {"predictor": None}
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Load trained PyTorch model checkpoint on startup."""
-    if DEFAULT_CHECKPOINT.exists():
-        state["predictor"] = SignPredictor(
-            checkpoint_path=DEFAULT_CHECKPOINT,
-            catalog_path=DEFAULT_CATALOG,
-        )
+    """Load the active trained model artifact on startup."""
+    if DEFAULT_ACTIVE_MODEL.exists() or DEFAULT_CHECKPOINT.exists():
+        state["predictor"] = SignPredictor(catalog_path=DEFAULT_CATALOG)
     yield
     state["predictor"] = None
 
@@ -57,15 +54,12 @@ app.add_middleware(
 def get_predictor() -> SignPredictor:
     predictor = state.get("predictor")
     if predictor is None:
-        if not DEFAULT_CHECKPOINT.exists():
+        if not DEFAULT_ACTIVE_MODEL.exists() and not DEFAULT_CHECKPOINT.exists():
             raise HTTPException(
                 status_code=503,
                 detail="Trained model checkpoint not found. Train the model first.",
             )
-        predictor = SignPredictor(
-            checkpoint_path=DEFAULT_CHECKPOINT,
-            catalog_path=DEFAULT_CATALOG,
-        )
+        predictor = SignPredictor(catalog_path=DEFAULT_CATALOG)
         state["predictor"] = predictor
     return predictor
 
@@ -74,11 +68,13 @@ def get_predictor() -> SignPredictor:
 def health() -> dict[str, Any]:
     """Return service and model readiness status."""
     predictor = state.get("predictor")
-    if predictor is None and DEFAULT_CHECKPOINT.exists():
+    if predictor is None and (DEFAULT_ACTIVE_MODEL.exists() or DEFAULT_CHECKPOINT.exists()):
         predictor = get_predictor()
     return {
         "status": "ok",
         "model_loaded": predictor is not None,
+        "active_model_id": predictor.model_id if predictor else None,
+        "active_model_name": predictor.model_name if predictor else None,
         "num_classes": predictor.num_classes if predictor else 0,
         "img_size": predictor.img_size if predictor else 0,
         "device": str(predictor.device) if predictor else "unloaded",
@@ -206,15 +202,25 @@ def get_report_figure(filename: str):
 def get_model_stats() -> dict[str, Any]:
     """Return real dataset split counts, training history, evaluation metrics, and diagram URLs."""
     prep_path = DATA_PROCESSED / "preprocessing_stats.json"
+    active_path = MODELS_DIR / "active_model.json"
+    active_cfg = json.loads(active_path.read_text(encoding="utf-8")) if active_path.exists() else {}
+
     hist_path = MODELS_DIR / "training_history.json"
+    if active_cfg.get("model_id") == "mobilenetv3" and (MODELS_DIR / "mobilenetv3_history.json").exists():
+        hist_path = MODELS_DIR / "mobilenetv3_history.json"
+
     eval_path = PROJECT_ROOT / "reports" / "evaluation_summary.json"
+    comp_path = PROJECT_ROOT / "reports" / "model_comparison.json"
     figures_dir = PROJECT_ROOT / "reports" / "figures"
 
     prep = json.loads(prep_path.read_text(encoding="utf-8")) if prep_path.exists() else {}
     hist = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else {}
     ev = json.loads(eval_path.read_text(encoding="utf-8")) if eval_path.exists() else {}
+    comp = json.loads(comp_path.read_text(encoding="utf-8")) if comp_path.exists() else {}
 
     figure_specs = [
+        ("11_model_comparison_metrics.png", "Comparaison multi-modèles : Précision, Macro-F1 & Dashcam"),
+        ("12_model_comparison_tradeoff.png", "Compromis latence CPU & rejet OOD entre les 3 modèles"),
         ("06_training_curves.png", "Courbes d'apprentissage (Loss, Accuracy, Macro-F1)"),
         ("03_filtered_split_distribution.png", "Répartition finale par classe (Train / Val / Test)"),
         ("07_confusion_matrix.png", "Matrice de confusion normalisée (Test)"),
@@ -241,7 +247,7 @@ def get_model_stats() -> dict[str, Any]:
             + prep.get("near_dhash_duplicates_removed", 0),
         },
         "training": {
-            "model_name": "MoroccoSignCNN (from scratch)",
+            "model_name": hist.get("model_name", active_cfg.get("display_name", "MoroccoSignCNN (from scratch)")),
             "device": hist.get("device", "cpu"),
             "img_size": hist.get("img_size", 64),
             "total_parameters": hist.get("param_counts", {}).get("total", 0),
@@ -251,6 +257,8 @@ def get_model_stats() -> dict[str, Any]:
             "epochs": hist.get("epochs", []),
         },
         "evaluation": ev,
+        "active_model": active_cfg,
+        "comparison": comp,
         "figures": figures,
     }
 

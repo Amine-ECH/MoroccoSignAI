@@ -1,0 +1,36 @@
+{
+  "model_name": "HOG + HSV + RBF SVM",
+  "feature_dim": 1924,
+  "pca_components": 256,
+  "feature_extraction_s": 71.4,
+  "total_duration_s": 244.19,
+  "best_config": {
+    "C": 1.0,
+    "fit_duration_s": 35.86,
+    "val_acc": 0.91357,
+    "val_macro_f1": 0.88126
+  },
+  "best_val_acc": 0.91357,
+  "best_val_macro_f1": 0.88126,
+  "trials": [
+    {
+      "C": 1.0,
+      "fit_duration_s": 35.86,
+      "val_acc": 0.91357,
+      "val_macro_f1": 0.88126
+    },
+    {
+      "C": 3.0,
+      "fit_duration_s": 31.21,
+      "val_acc": 0.9267,
+      "val_macro_f1": 0.90617
+    },
+    {
+      "C": 10.0,
+      "fit_duration_s": 26.72,
+      "val_acc": 0.9256,
+      "val_macro_f1": 0.90583
+    }
+  ],
+  "artifact_size_bytes": 12119100
+}

@@ -21,6 +21,7 @@ def test_health_endpoint() -> None:
     if DEFAULT_CHECKPOINT.exists():
         assert data["model_loaded"] is True
         assert data["num_classes"] >= 10
+        assert "active_model_name" in data and data["active_model_name"]
 
 
 def test_classes_endpoint() -> None:
@@ -111,6 +112,9 @@ def test_model_stats_and_dataset_preview_endpoints() -> None:
     assert stats["dataset"]["split_counts"]["val"] > 0
     assert stats["dataset"]["split_counts"]["test"] > 0
     assert len(stats["figures"]) >= 1
+    if stats.get("comparison", {}).get("models"):
+        assert len(stats["comparison"]["models"]) == 3
+        assert any(m["is_best"] for m in stats["comparison"]["models"])
 
     fig_url = stats["figures"][0]["url"]
     fig_resp = client.get(fig_url)
